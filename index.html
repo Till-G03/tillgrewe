@@ -1,0 +1,32 @@
+---
+layout: default
+title: Start
+---
+<div class="wrap">
+<section class="hero">
+<span class="bg-name" aria-hidden="true">GREWE</span>
+<div>
+<h1>Vom Schraubenschlüssel zum Schreibtisch.</h1>
+<p>Ich bin Till Grewe: gelernter Nutzfahrzeugtechniker, Vertriebler aus Überzeugung und heute in der Ausbildung zum Kaufmann für Büromanagement mit Schwerpunkt Marketing. Hier sammle ich meine Projekte, Gedanken und Updates.</p>
+<a class="btn" href="/projekte/">Projekte ansehen</a><a class="btn ghost" href="/ueber-mich/">Über mich</a>
+</div>
+<img class="portrait" src="/assets/till.jpg" alt="Porträt von Till Grewe">
+</section>
+
+<section class="sec">
+<h2>Woran ich arbeite</h2>
+<div class="cards">
+<div class="card dark"><h3>Spotclean Detailing</h3><p>Fahrzeugaufbereitung mit Anspruch an jedes Detail.</p><span class="tag">seit 2024</span></div>
+<div class="card"><h3>Web-Domain-Handel</h3><p>Namen finden, bewerten und weitervermitteln.</p><span class="tag">im Aufbau</span></div>
+</div>
+</section>
+
+<section class="sec">
+<h2>Neu im Blog</h2>
+<div class="posts">
+{% for post in site.posts limit:3 %}
+<a href="{{ post.url }}"><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%d.%m.%Y" }}</time><strong>{{ post.title }}<span class="ex">{{ post.excerpt | strip_html | truncate: 120 }}</span></strong></a>
+{% endfor %}
+</div>
+</section>
+</div>

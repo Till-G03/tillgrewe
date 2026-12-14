@@ -1,0 +1,10 @@
+---
+layout: page
+title: Blog
+permalink: /blog/
+---
+<div class="posts">
+{% for post in site.posts %}
+<a href="{{ post.url }}"><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%d.%m.%Y" }}</time><strong>{{ post.title }}<span class="ex">{{ post.excerpt | strip_html | truncate: 160 }}</span></strong></a>
+{% endfor %}
+</div>

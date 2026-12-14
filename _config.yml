@@ -1,0 +1,8 @@
+title: Till Grewe
+description: Persönliche Seite von Till Grewe mit Projekten, Blog und Updates.
+lang: de
+url: https://tillgrewe.de
+timezone: Europe/Berlin
+markdown: kramdown
+permalink: /blog/:title/
+exclude: [README.md, Gemfile]

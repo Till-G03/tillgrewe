@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% if page.title and page.url != '/' %}{{ page.title }} | {% endif %}Till Grewe</title>
+<meta name="description" content="{{ page.description | default: site.description }}">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<header class="nav">
+<a class="brand" href="/">Till Grewe</a>
+{% assign items = "Start|/,Über mich|/ueber-mich/,Projekte|/projekte/,Blog|/blog/,Galerie|/galerie/,Kontakt|/kontakt/" | split: "," %}
+<nav aria-label="Hauptmenü">{% for i in items %}{% assign p = i | split: "|" %}<a href="{{ p[1] }}"{% if page.url == p[1] or p[1] != '/' and page.url contains p[1] %} aria-current="page"{% endif %}>{{ p[0] }}</a>{% endfor %}</nav>
+</header>
+<main>{{ content }}</main>
+<footer>
+<div class="wrap foot">
+<span>© {{ site.time | date: "%Y" }} Till Grewe</span>
+<span><a href="/impressum/">Impressum und Datenschutz</a></span>
+</div>
+</footer>
+</body>
+</html>
