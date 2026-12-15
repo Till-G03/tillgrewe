@@ -1,13 +1,7 @@
 ---
-layout: page
+layout: default
 title: Galerie
 permalink: /galerie/
 ---
-{% assign imgs = site.static_files | where_exp: "f", "f.path contains '/assets/gallery/'" | where_exp: "f", "'.jpg .jpeg .png .webp' contains f.extname" %}
-{% if imgs.size > 0 %}
-<div class="grid">
-{% for f in imgs %}<a href="{{ f.path }}"><img src="{{ f.path }}" alt="{{ f.basename | replace: '-', ' ' | replace: '_', ' ' }}" loading="lazy"></a>{% endfor %}
-</div>
-{% else %}
-<div class="empty">Hier erscheinen bald Bilder.</div>
-{% endif %}
+<meta http-equiv="refresh" content="0; url=/#projekte">
+<div class="not-found"><div><p class="kicker">Umgezogen</p><h1>→</h1><p>Die Galerie macht Platz für Projekte. <a href="/#projekte">Weiter zu den Projekten</a></p></div></div>

@@ -1,8 +1,7 @@
 ---
-layout: page
+layout: default
 title: Kontakt
 permalink: /kontakt/
 ---
-Du hast eine Frage, ein Projekt oder einfach etwas zu sagen? Schreib mir eine Mail, ich melde mich so schnell wie möglich.
-
-<a class="btn dark" href="mailto:tgbusiness0@gmail.com">E-Mail schreiben</a>
+<meta http-equiv="refresh" content="0; url=/#kontakt">
+<div class="not-found"><div><p class="kicker">Kontakt</p><h1>→</h1><p><a href="/#kontakt">Zum Kontaktbereich</a></p></div></div>

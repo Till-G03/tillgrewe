@@ -1,32 +1,71 @@
 ---
 layout: default
 title: Start
+description: Till Grewe – vom Schraubenschlüssel zum Schreibtisch. Nutzfahrzeugtechniker, Vertriebler, Marketer und Detailer.
 ---
-<div class="wrap">
 <section class="hero">
-<span class="bg-name" aria-hidden="true">GREWE</span>
+<div class="glow" aria-hidden="true"></div>
+<p class="kicker">Die Werkstatt ist jetzt ein Studio</p>
+<h1 aria-label="Till Grewe"><span class="line"><span>Till</span></span><span class="line"><span>Grewe</span></span></h1>
+<div class="hero-grid">
+<h2>Vom Schraubenschlüssel zum Schreibtisch.</h2>
 <div>
-<h1>Vom Schraubenschlüssel zum Schreibtisch.</h1>
-<p>Ich bin Till Grewe: gelernter Nutzfahrzeugtechniker, Vertriebler aus Überzeugung und heute in der Ausbildung zum Kaufmann für Büromanagement mit Schwerpunkt Marketing. Hier sammle ich meine Projekte, Gedanken und Updates.</p>
-<a class="btn" href="/projekte/">Projekte ansehen</a><a class="btn ghost" href="/ueber-mich/">Über mich</a>
+<p class="role">Aktuell: <strong data-role>Nutzfahrzeugtechniker</strong></p>
+<p>Ich verstehe Maschinen, Menschen und Märkte. Gelernt in der Werkstatt, geschärft im Vertrieb, heute unterwegs zwischen Büro, Marketing und eigenen Projekten.</p>
 </div>
-<img class="portrait" src="/assets/till.jpg" alt="Porträt von Till Grewe">
+</div>
+<p class="scroll-hint">Scrollen</p>
 </section>
 
-<section class="sec">
-<h2>Woran ich arbeite</h2>
-<div class="cards">
-<div class="card dark"><h3>Spotclean Detailing</h3><p>Fahrzeugaufbereitung mit Anspruch an jedes Detail.</p><span class="tag">seit 2024</span></div>
-<div class="card"><h3>Web-Domain-Handel</h3><p>Namen finden, bewerten und weitervermitteln.</p><span class="tag">im Aufbau</span></div>
+<div class="marquee" aria-hidden="true"><div>Werkstatt → Vertrieb → Marketing → Eigene Projekte → Werkstatt → Vertrieb → Marketing → Eigene Projekte →&nbsp;</div></div>
+
+<section class="block wrap" id="weg">
+<div class="section-head reveal">
+<h2>Der Weg</h2>
+<p>Keine gerade Linie. Eher ein gut gebauter Umweg.</p>
+</div>
+<div class="timeline reveal">
+<article class="step"><span class="num">01 / Werkstatt</span><h3>Fehler finden</h3><p>Ausbildung zum KFZ-Nutzfahrzeugtechniker. Dinge zerlegen, Ursache finden, sauber zusammenbauen und Verantwortung übernehmen, dass es danach läuft.</p></article>
+<article class="step"><span class="num">02 / Vertrieb</span><h3>Menschen verstehen</h3><p>Angebote verständlich erklären, zuhören und ein Nein hören, ohne die Lust zu verlieren. Technik ist nur die halbe Arbeit.</p></article>
+<article class="step"><span class="num">03 / Marketing</span><h3>Sichtbar machen</h3><p>Ausbildung zum Kaufmann für Büromanagement mit Schwerpunkt Marketing. Strukturen verstehen und wissen, wie etwas Aufmerksamkeit bekommt.</p></article>
 </div>
 </section>
 
-<section class="sec">
-<h2>Neu im Blog</h2>
-<div class="posts">
+<section class="block wrap" id="projekte">
+<div class="section-head reveal">
+<h2>Projekte</h2>
+<p>Eigene Entscheidungen, eigenes Risiko, direktes Feedback.</p>
+</div>
+<div class="projects reveal">
+<details class="project" open>
+<summary><span class="idx">01</span><h3>Spotclean Detailing</h3><span class="plus">+</span></summary>
+<div class="project-body"><span></span><p><strong>Fahrzeugaufbereitung seit 2024.</strong><br>Innenraum, Lack, Pflege und Schutz. Sauber gearbeitet, ehrlich beraten und mit dem Anspruch, dass ein Auto danach besser aussieht als bei der Übergabe.</p><p><span class="tag">Selbstständig</span><br>Mobile Fahrzeugaufbereitung, Detailarbeit und der alte Werkstatt-Blick für das, was andere übersehen.</p></div>
+</details>
+<details class="project">
+<summary><span class="idx">02</span><h3>Video & Content</h3><span class="plus">+</span></summary>
+<div class="project-body"><span></span><p><strong>Schneiden, zeigen, erzählen.</strong><br>Video-Cutting und Content rund um Fahrzeuge, Arbeit und Projekte. Nicht laut um jeden Preis, sondern so, dass man hängen bleibt.</p><p><span class="tag">Im Ausbau</span><br>Von der Idee bis zum fertigen Clip: Rhythmus, Bild und eine klare Geschichte.</p></div>
+</details>
+<details class="project">
+<summary><span class="idx">03</span><h3>Experimente</h3><span class="plus">+</span></summary>
+<div class="project-body"><span></span><p><strong>Domains, Webseiten, Ideen.</strong><br>Ich prüfe Namen, baue kleine digitale Projekte und lerne durch Machen. Nicht alles wird groß. Alles bringt etwas bei.</p><p><span class="tag">Lernfeld</span><br>Realistisch statt Wunschdenken: Was hat Wert, für wen und warum?</p></div>
+</details>
+</div>
+</section>
+
+<section class="block wrap" id="blog">
+<div class="section-head reveal">
+<h2>Blog</h2>
+<p>Gedanken, die nicht in eine Caption passen.</p>
+</div>
+<div class="posts reveal">
 {% for post in site.posts limit:3 %}
-<a href="{{ post.url }}"><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%d.%m.%Y" }}</time><strong>{{ post.title }}<span class="ex">{{ post.excerpt | strip_html | truncate: 120 }}</span></strong></a>
+<a href="{{ post.url }}"><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%d.%m.%Y" }}</time><strong>{{ post.title }}<span class="ex">{{ post.excerpt | strip_html | truncate: 150 }}</span></strong><span class="arrow">↗</span></a>
 {% endfor %}
 </div>
 </section>
-</div>
+
+<section class="contact wrap reveal" id="kontakt">
+<p class="privacy-line">Keine Cookies. Kein Tracking. Nur eine E-Mail.</p>
+<h2>Lass uns<br>was bauen.</h2>
+<a class="mail" href="mailto:tgbusiness0@gmail.com">tgbusiness0@gmail.com</a>
+</section>

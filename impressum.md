@@ -7,7 +7,7 @@ permalink: /impressum/
 
 Till-Ole Grewe<br>
 Birkstr. 5a<br>
-21702 Ahlersted
+21702 Ahlerstedt
 
 **Kontakt:** E-Mail: tgbusiness0@gmail.com
 

@@ -2,9 +2,10 @@
 layout: page
 title: Blog
 permalink: /blog/
+description: Gedanken von Till Grewe über Arbeit, Technik, Privatsphäre und eigene Projekte.
 ---
 <div class="posts">
 {% for post in site.posts %}
-<a href="{{ post.url }}"><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%d.%m.%Y" }}</time><strong>{{ post.title }}<span class="ex">{{ post.excerpt | strip_html | truncate: 160 }}</span></strong></a>
+<a href="{{ post.url }}"><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%d.%m.%Y" }}</time><strong>{{ post.title }}<span class="ex">{{ post.excerpt | strip_html | truncate: 170 }}</span></strong><span class="arrow">↗</span></a>
 {% endfor %}
 </div>
