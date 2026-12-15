@@ -256,3 +256,6 @@ html.ai-open::-webkit-scrollbar,html.ai-open body::-webkit-scrollbar{display:non
 .nav nav a.active{text-decoration:underline!important;text-underline-offset:6px}
 .ai-server b{font-size:.58rem;letter-spacing:.04em;overflow-wrap:anywhere}
 .ai-cta a:last-child{background:rgba(255,255,255,.14);color:white}
+
+.nav nav a[aria-current="page"]:after{transform:scaleX(0)!important}
+.nav nav a.active:after{transform:scaleX(1)!important;background:var(--violet)}
