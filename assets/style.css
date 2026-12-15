@@ -223,3 +223,18 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}
  .ai-visual{height:40vh}.ai-server{right:0;bottom:16%}
  .ai-possibilities{gap:.55rem}.ai-possibilities button{padding:.72rem .9rem}
 }
+
+/* V5 fixes */
+[hidden]{display:none!important}
+.ai-sequence{scrollbar-width:none}.ai-sequence::-webkit-scrollbar{display:none}
+.ai-stage{height:100dvh;justify-content:center;padding:3.4rem 1rem 1rem;overflow:hidden}
+.ai-stage h2{font-size:clamp(2.2rem,6.5vw,5.2rem);margin:.35rem 0 .4rem}
+.ai-visual{height:min(38vh,380px)}
+.ai-caption{margin:.35rem 0}
+.ai-possibilities{margin-top:.55rem}
+.ai-cta{display:flex;gap:.7rem;flex-wrap:wrap;justify-content:center;margin-top:1rem}
+.ai-cta a{padding:.85rem 1.15rem;border-radius:999px;background:#f7f2ff;color:#3b0764;text-decoration:none;font-weight:950}
+.ai-cta a:last-child{background:transparent;color:white;border:1px solid #c4b5fd}
+.face,.sternum{fill:none;stroke:#e9d5ff;stroke-width:3;stroke-linecap:round}
+.nav nav a.active{color:var(--violet);text-decoration:underline;text-underline-offset:6px}
+@media(max-width:820px){.ai-visual{height:34vh}.ai-stage h2{font-size:clamp(2rem,10vw,3.4rem)}.ai-caption{font-size:1rem}}
