@@ -34,16 +34,36 @@ description: Till Grewe – vom Schraubenschlüssel zum Schreibtisch. Nutzfahrze
 <div class="ai-sequence" data-ai-sequence hidden role="dialog" aria-modal="true" aria-label="KI-Sequenz">
   <canvas data-ai-canvas></canvas>
   <button class="ai-close" type="button" data-ai-close aria-label="Sequenz schließen">×</button>
+  <div class="ai-progress"><i data-ai-progress></i></div>
   <div class="ai-stage">
     <p class="ai-kicker" data-ai-kicker>System wird neu zusammengesetzt</p>
     <h2 data-ai-title>Diese Seite ist nur der Anfang.</h2>
     <div class="ai-visual">
-      <svg class="ai-human" viewBox="0 0 260 420" aria-hidden="true">
-        <defs><linearGradient id="bodyGlow" x1="0" x2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#d8b4fe"/></linearGradient></defs>
-        <path class="body-line" d="M130 28c34 0 55 25 55 58 0 25-12 45-31 55l58 28c13 6 20 20 17 34l-18 82c-3 13-20 17-28 6l-23-34-7 128c-1 18-27 18-28 0l-7-128-23 34c-8 11-25 7-28-6l-18-82c-3-14 4-28 17-34l58-28c-19-10-31-30-31-55 0-33 21-58 55-58Z"/>
+      <svg class="ai-human" viewBox="0 0 300 460" aria-hidden="true">
+        <defs><linearGradient id="bodyGlow" x1="0" x2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#e9d5ff"/></linearGradient></defs>
+        <ellipse class="aura" cx="150" cy="225" rx="118" ry="205"/>
+        <path class="skull" d="M150 24c39 0 64 28 64 65 0 24-11 42-29 53v22h-70v-22c-18-11-29-29-29-53 0-37 25-65 64-65Z"/>
         <g class="brain" data-ai-brain>
-          <path d="M96 66c-15-13 2-34 18-27 4-14 27-16 35-4 15-8 34 8 27 23 13 8 8 30-7 32-2 14-23 19-33 8-12 9-32-1-30-15-13-3-17-12-10-17Z"/>
-          <path d="M112 58c10 8 4 16 14 24M143 48c-4 12 8 15 5 29M121 91c12-7 22 3 34-4"/>
+          <path d="M105 72c-18-16 2-42 22-33 5-17 34-20 44-5 18-10 42 9 34 28 16 10 10 37-9 40-3 17-29 23-41 10-15 11-40-1-37-19-16-4-21-15-13-21Z"/>
+          <path d="M124 62c13 10 5 20 18 30M163 50c-5 15 10 19 6 36M136 102c15-9 27 4 42-5M113 88c14-2 18 10 31 8"/>
+        </g>
+        <path class="spine" d="M150 164v112"/>
+        <g class="ribs">
+          <path d="M150 178c-38-8-70 8-82 34M150 178c38-8 70 8 82 34"/>
+          <path d="M150 202c-42-7-76 12-88 42M150 202c42-7 76 12 88 42"/>
+          <path d="M150 228c-40-5-70 15-80 42M150 228c40-5 70 15 80 42"/>
+          <path d="M150 254c-34-2-58 16-66 40M150 254c34-2 58 16 66 40"/>
+        </g>
+        <path class="pelvis" d="M105 292c18-14 72-14 90 0-4 28-24 42-45 42s-41-14-45-42Z"/>
+        <g class="limbs">
+          <path d="M104 184 58 244l-18 72M196 184l46 60 18 72"/>
+          <path d="M40 316l-8 34M260 316l8 34"/>
+          <path d="M128 332l-18 104M172 332l18 104"/>
+          <path d="M110 436h-28M190 436h28"/>
+        </g>
+        <g class="nerves">
+          <path d="M150 164c-28 24-48 48-62 82M150 164c28 24 48 48 62 82"/>
+          <path d="M150 276c-16 48-24 96-28 150M150 276c16 48 24 96 28 150"/>
         </g>
       </svg>
       <button class="ai-initiate" type="button" data-ai-initiate hidden>KI initiieren</button>
@@ -53,7 +73,7 @@ description: Till Grewe – vom Schraubenschlüssel zum Schreibtisch. Nutzfahrze
     </div>
     <p class="ai-caption" data-ai-caption>Energie sucht sich einen Weg.</p>
     <div class="ai-possibilities" data-ai-possibilities hidden>
-      <span>Webseiten</span><span>Bilder</span><span>Texte</span><span>Automatisierung</span><span>Systeme</span><span>Ideen</span>
+      <button type="button" data-ai-choice="Webseiten">Webseiten</button><button type="button" data-ai-choice="Bilder">Bilder</button><button type="button" data-ai-choice="Texte">Texte</button><button type="button" data-ai-choice="Automatisierung">Automatisierung</button><button type="button" data-ai-choice="Systeme">Systeme</button><button type="button" data-ai-choice="Ideen">Ideen</button>
     </div>
     <button class="ai-replay" type="button" data-ai-replay hidden>Nochmal erleben</button>
   </div>
