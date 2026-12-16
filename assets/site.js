@@ -65,18 +65,18 @@ if(mail && matchMedia('(pointer:fine)').matches){
     const g=ctx.createRadialGradient(innerWidth*.5,innerHeight*.42,0,innerWidth*.5,innerHeight*.5,Math.max(innerWidth,innerHeight)*.75);
     g.addColorStop(0,'rgba(109,40,217,.5)');g.addColorStop(.5,'rgba(35,16,64,.78)');g.addColorStop(1,'#05020c');ctx.fillStyle=g;ctx.fillRect(0,0,innerWidth,innerHeight);
     // 3D star tunnel flying toward viewer
-    stars.forEach(p=>{p.z-=phaseName==='server'||phaseName==='final'?7:3.2;if(p.z<45){p.z=980;p.x=Math.random()*2-1;p.y=Math.random()*2-1}const a=project(p),b=project({...p,z:p.z+34});ctx.beginPath();ctx.moveTo(b.x,b.y);ctx.lineTo(a.x,a.y);ctx.strokeStyle=`rgba(216,180,254,${Math.min(.9,a.s)})`;ctx.lineWidth=Math.max(.6,a.s*2.2);ctx.stroke()});
+    stars.forEach(p=>{p.z-=phaseName==='server'||phaseName==='final'?7:3.2;if(p.z<45){p.z=980;p.x=Math.random()*2-1;p.y=Math.random()*2-1}const a=project(p),b=project({...p,z:p.z+34});ctx.beginPath();ctx.moveTo(b.x,b.y);ctx.lineTo(a.x,a.y);ctx.strokeStyle=`rgba(216,180,254,${Math.min(.9,a.s)*(phaseName==='final'?.32:1)})`;ctx.lineWidth=Math.max(.6,a.s*2.2);ctx.stroke()});
     // One bundled energy beam, not loose loops
     const brain={x:innerWidth*(phaseName==='final'?.38:.5),y:innerHeight*.43};
     const target=phaseName==='server'||phaseName==='final'?{x:innerWidth*.69,y:innerHeight*.57}:{x:innerWidth*.5,y:innerHeight*.2};
-    beams.forEach(b=>{ctx.beginPath();for(let i=0;i<=60;i++){const t=i/60,x=brain.x+(target.x-brain.x)*t,y=brain.y+(target.y-brain.y)*t+Math.sin(t*9-now*b.speed+b.phase)*(10+b.offset*.35)*(1-t*.55)+b.offset*t; i===0?ctx.moveTo(x,y):ctx.lineTo(x,y)}ctx.strokeStyle='rgba(196,181,253,.52)';ctx.lineWidth=1.6;ctx.shadowBlur=22;ctx.shadowColor='#8b5cf6';ctx.stroke()});
+    beams.forEach(b=>{ctx.beginPath();for(let i=0;i<=60;i++){const t=i/60,x=brain.x+(target.x-brain.x)*t,y=brain.y+(target.y-brain.y)*t+Math.sin(t*9-now*b.speed+b.phase)*(10+b.offset*.35)*(1-t*.55)+b.offset*t; i===0?ctx.moveTo(x,y):ctx.lineTo(x,y)}ctx.strokeStyle=phaseName==='final'?'rgba(196,181,253,.18)':'rgba(196,181,253,.52)';ctx.lineWidth=1.6;ctx.shadowBlur=22;ctx.shadowColor='#8b5cf6';ctx.stroke()});
     const core=ctx.createRadialGradient(brain.x,brain.y,0,brain.x,brain.y,90);core.addColorStop(0,'rgba(255,255,255,.9)');core.addColorStop(.18,'rgba(196,181,253,.75)');core.addColorStop(1,'rgba(139,92,246,0)');ctx.fillStyle=core;ctx.beginPath();ctx.arc(brain.x,brain.y,90,0,7);ctx.fill();
     raf=requestAnimationFrame(draw);
   }
   function phase(name,pct,k,t,c){phaseName=name;seq.className='ai-sequence phase-'+name;progress.style.width=pct+'%';kicker.textContent=k;title.textContent=t;caption.textContent=c}
   function run(){
     seq.hidden=false;document.documentElement.classList.add('ai-open');document.body.classList.add('ai-open');document.body.style.overflow='hidden';initiate.hidden=true;possibilities.hidden=true;replay.hidden=true;seq.querySelector('[data-ai-cta]').hidden=true;
-    possibilities.querySelectorAll('button').forEach(b=>b.classList.remove('active'));seq.querySelector('[data-ai-server-label]').textContent='BEREIT';
+    possibilities.querySelectorAll('button').forEach(b=>b.classList.remove('active'));seq.querySelector('[data-ai-server-label]').textContent='BEREIT';seq.querySelector('[data-ai-symbol]').textContent='✦';
     seed();cancelAnimationFrame(raf);raf=requestAnimationFrame(draw);
     phase('scramble',18,'System wird neu zusammengesetzt','Diese Seite ist nur der Anfang.','Energie bündelt sich. Ein Mensch. Ein Gehirn. Eine Erweiterung.');
     bass();noise(1.25,.15,.08);charge();
@@ -89,8 +89,15 @@ if(mail && matchMedia('(pointer:fine)').matches){
     hum();
     setTimeout(()=>{phase('final',100,'Was KI möglich macht','Nicht Magie. Erweiterung.','Tippe auf eine Möglichkeit.');possibilities.hidden=false;replay.hidden=false;seq.querySelector('[data-ai-cta]').hidden=false;bass()},3300);
   });
-  const messages={Webseiten:'Aus einer Idee wird eine Präsenz, die Menschen sofort verstehen.',Bilder:'Aus Worten werden Bilder, Stimmungen und ganze Welten.',Texte:'Aus Gedanken werden klare Worte, die verkaufen, erklären oder berühren.',Automatisierung:'Arbeit, die sich wiederholt, läuft plötzlich von allein.',Systeme:'Einzelne Schritte werden zu einem System, das für dich arbeitet.',Ideen:'Die Grenze ist nicht mehr die Umsetzung. Die Grenze ist deine Vorstellung.'};
-  possibilities.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;possibilities.querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));caption.textContent=messages[b.dataset.aiChoice]||'';seq.querySelector('[data-ai-server-label]').textContent=b.dataset.aiChoice.toUpperCase();bass();tone(523,.5,'sine',.1,1046,.08)});
+  const scenes={
+    Webseiten:{label:'WEB',symbol:'</>',text:'Aus einer Idee wird eine Präsenz, die Menschen sofort verstehen.'},
+    Bilder:{label:'BILD',symbol:'◐',text:'Aus Worten werden Bilder, Stimmungen und ganze Welten.'},
+    Texte:{label:'TEXT',symbol:'Aa',text:'Aus Gedanken werden klare Worte, die verkaufen, erklären oder berühren.'},
+    Automatisierung:{label:'AUTO',symbol:'⚙',text:'Arbeit, die sich wiederholt, läuft plötzlich von allein.'},
+    Systeme:{label:'SYSTEM',symbol:'⬡',text:'Einzelne Schritte werden zu einem System, das für dich arbeitet.'},
+    Ideen:{label:'IDEE',symbol:'✦',text:'Die Grenze ist nicht mehr die Umsetzung. Die Grenze ist deine Vorstellung.'}
+  };
+  possibilities.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const scene=scenes[b.dataset.aiChoice];if(!scene)return;possibilities.querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));caption.textContent=scene.text;seq.querySelector('[data-ai-server-label]').textContent=scene.label;const sym=seq.querySelector('[data-ai-symbol]');sym.textContent=scene.symbol;sym.style.transform='scale(1.35) rotate(-6deg)';setTimeout(()=>sym.style.transform='',260);bass();tone(523,.5,'sine',.1,1046,.08)});
   replay.addEventListener('click',()=>{autoInitiate=true;run()});
   const closeSeq=()=>{seq.hidden=true;document.documentElement.classList.remove('ai-open');document.body.classList.remove('ai-open');document.body.style.overflow='';cancelAnimationFrame(raf)};seq.querySelector('[data-ai-close]').addEventListener('click',closeSeq);addEventListener('keydown',e=>{if(e.key==='Escape'&&!seq.hidden)closeSeq()});seq.querySelectorAll('[data-ai-cta] a').forEach(a=>a.addEventListener('click',closeSeq));
 })();

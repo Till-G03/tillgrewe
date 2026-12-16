@@ -259,3 +259,25 @@ html.ai-open::-webkit-scrollbar,html.ai-open body::-webkit-scrollbar{display:non
 
 .nav nav a[aria-current="page"]:after{transform:scaleX(0)!important}
 .nav nav a.active:after{transform:scaleX(1)!important;background:var(--violet)}
+
+
+/* V10: calmer finale, each possibility changes the scene */
+.ai-server em{display:block;font-style:normal;font-size:2rem;line-height:1;margin:.15rem 0 .55rem;color:#fff;text-shadow:0 0 24px #c4b5fd;transition:transform .45s ease}
+.ai-server b{white-space:nowrap;overflow-wrap:normal;font-size:.62rem;letter-spacing:.08em}
+.ai-sequence.phase-final .ai-visual{height:min(27vh,270px);transition:height 1s ease}
+.ai-sequence.phase-final .ai-human{opacity:.34;transform:translateX(-24%) rotateY(24deg) scale(.82)}
+.ai-sequence.phase-final .ai-server{transform:translateX(0) rotateY(-14deg) scale(1.08)}
+.ai-sequence.phase-final .ai-caption{min-height:3.2em;display:flex;align-items:center;justify-content:center}
+.ai-possibilities button{min-height:48px}
+.ai-possibilities button:focus-visible,.ai-cta a:focus-visible,.ai-replay:focus-visible,.ai-close:focus-visible,.ai-start:focus-visible,.ai-initiate:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media(max-width:820px){
+ .ai-sequence.phase-final .ai-visual{height:22vh}
+ .ai-sequence.phase-final .ai-stage h2{font-size:clamp(1.9rem,9vw,3rem)}
+ .ai-possibilities{display:grid;grid-template-columns:1fr 1fr;width:min(100%,430px)}
+ .ai-possibilities button{width:100%}
+ .ai-cta{width:min(100%,430px)}
+ .ai-cta a{flex:1;text-align:center}
+}
+@media(prefers-reduced-motion:reduce){
+ .ai-orb,.ai-orb i,.brain,.ai-initiate{animation:none!important}
+}
