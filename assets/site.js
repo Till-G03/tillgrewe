@@ -68,8 +68,8 @@ if(mail && matchMedia('(pointer:fine)').matches){
     stars.forEach(p=>{p.z-=phaseName==='server'||phaseName==='final'?7:3.2;if(p.z<45){p.z=980;p.x=Math.random()*2-1;p.y=Math.random()*2-1}const a=project(p),b=project({...p,z:p.z+34});ctx.beginPath();ctx.moveTo(b.x,b.y);ctx.lineTo(a.x,a.y);ctx.strokeStyle=`rgba(216,180,254,${Math.min(.9,a.s)*(phaseName==='final'?.32:1)})`;ctx.lineWidth=Math.max(.6,a.s*2.2);ctx.stroke()});
     // One bundled energy beam, not loose loops
     const brain={x:innerWidth*(phaseName==='final'?.38:.5),y:innerHeight*.43};
-    const target=phaseName==='server'||phaseName==='final'?{x:innerWidth*.69,y:innerHeight*.57}:{x:innerWidth*.5,y:innerHeight*.2};
-    beams.forEach(b=>{ctx.beginPath();for(let i=0;i<=60;i++){const t=i/60,x=brain.x+(target.x-brain.x)*t,y=brain.y+(target.y-brain.y)*t+Math.sin(t*9-now*b.speed+b.phase)*(10+b.offset*.35)*(1-t*.55)+b.offset*t; i===0?ctx.moveTo(x,y):ctx.lineTo(x,y)}ctx.strokeStyle=phaseName==='final'?'rgba(196,181,253,.18)':'rgba(196,181,253,.52)';ctx.lineWidth=1.6;ctx.shadowBlur=22;ctx.shadowColor='#8b5cf6';ctx.stroke()});
+    const target=phaseName==='server'||phaseName==='final'?{x:innerWidth*.66,y:innerHeight*.57}:{x:innerWidth*.5,y:innerHeight*.2};
+    beams.forEach(b=>{ctx.beginPath();for(let i=0;i<=60;i++){const t=i/60,x=brain.x+(target.x-brain.x)*t,y=brain.y+(target.y-brain.y)*t+Math.sin(t*9-now*b.speed+b.phase)*(10+b.offset*.35)*(1-t*.55)+b.offset*(1-t)*t; i===0?ctx.moveTo(x,y):ctx.lineTo(x,y)}ctx.strokeStyle=phaseName==='final'?'rgba(196,181,253,.18)':'rgba(196,181,253,.52)';ctx.lineWidth=1.6;ctx.shadowBlur=22;ctx.shadowColor='#8b5cf6';ctx.stroke()});
     const core=ctx.createRadialGradient(brain.x,brain.y,0,brain.x,brain.y,90);core.addColorStop(0,'rgba(255,255,255,.9)');core.addColorStop(.18,'rgba(196,181,253,.75)');core.addColorStop(1,'rgba(139,92,246,0)');ctx.fillStyle=core;ctx.beginPath();ctx.arc(brain.x,brain.y,90,0,7);ctx.fill();
     raf=requestAnimationFrame(draw);
   }

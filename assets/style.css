@@ -71,7 +71,7 @@ section.block{padding:clamp(5rem,11vw,9rem) 0}
 .posts .ex{display:block;font-family:var(--font);font-size:1rem;text-transform:none;color:var(--muted);margin-top:.6rem;max-width:62ch}
 .posts .arrow{font-size:1.6rem;color:var(--muted);transition:transform .3s ease,color .3s ease}
 .posts a:hover .arrow{transform:translate(5px,-5px);color:var(--cyan)}
-.contact{padding:clamp(6rem,13vw,11rem) 0 5rem;text-align:left}
+.contact{padding:clamp(6rem,13vw,11rem) clamp(1.25rem,7vw,7rem) 5rem;text-align:left}
 .contact h2{font-family:var(--display);font-size:clamp(3.4rem,10vw,9rem);line-height:.88;margin:.2em 0;text-transform:uppercase;letter-spacing:-.04em}
 .mail{display:inline-block;font-family:var(--mono);font-size:clamp(1rem,3.4vw,2.2rem);color:var(--cyan);text-decoration:none;border:1px solid rgba(56,225,255,.45);border-radius:999px;padding:1rem 1.4rem;margin-top:1.5rem;transition:background .3s ease,color .3s ease,transform .3s ease}
 .mail:hover{background:var(--cyan);color:#02131a}
