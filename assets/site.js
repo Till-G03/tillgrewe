@@ -17,7 +17,10 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
     dirt.type='button';dirt.className='dirt';dirt.setAttribute('aria-label','Dreckfleck wegwischen');
     const size=44+Math.random()*40;
     dirt.style.width=size+'px';dirt.style.height=size*.82+'px';
-    dirt.style.left=(4+Math.random()*86)+'%';dirt.style.top=(8+Math.random()*62)+'%';
+    const fr=field.getBoundingClientRect(),cr=field.querySelector('.car').getBoundingClientRect();
+    const x=cr.left-fr.left+cr.width*(0.07+Math.random()*0.82)-size/2;
+    const y=cr.top-fr.top+cr.height*(0.16+Math.random()*0.58)-size*0.41;
+    dirt.style.left=Math.max(4,x)+'px';dirt.style.top=Math.max(4,y)+'px';
     dirt.addEventListener('click',()=>{
       if(!playing) return;
       score++;hud();
@@ -28,7 +31,7 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
     field.appendChild(dirt);
     // ignored dirt grows, then vanishes and costs shine
     setTimeout(()=>{if(dirt.isConnected){dirt.style.transform='scale(1.35)';}},1600);
-    setTimeout(()=>{if(dirt.isConnected){dirt.remove();if(playing&&score>0){score--;hud();note.textContent='Ein Fleck hat sich festgesetzt. Weiter polieren!';}}},3200);
+    setTimeout(()=>{if(dirt.isConnected){dirt.remove();if(playing&&score>0){score--;hud();note.textContent='Ein Fleck hat sich festgesetzt: minus ein Punkt. Weiter polieren!';}}},3200);
   }
   function end(){
     playing=false;clearInterval(spawnTimer);clearInterval(clockTimer);

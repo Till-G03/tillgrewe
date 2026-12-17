@@ -43,7 +43,7 @@ description: Till Grewe – Nutzfahrzeugtechniker, Vertrieb, Marketing und Spotc
 <section class="section teal" id="spiel"><div class="wrap">
 <p class="eyebrow light">03 — Minispiel</p>
 <h2>Dreck weg!</h2>
-<p class="lead light">30 Sekunden, ein schmutziges Auto, dein Finger ist der Polierlappen. Tippe jeden Dreckfleck weg, bevor er sich festsetzt. Wie viele schaffst du?</p>
+<p class="lead light">30 Sekunden, ein schmutziges Auto, dein Finger ist der Polierlappen. Tippe jeden Dreckfleck weg, bevor er sich festsetzt — jeder festgesetzte Fleck kostet dich einen Punkt. Wie viele schaffst du?</p>
 <div class="game" data-game>
 <div class="game-hud">
 <span>Zeit <strong data-time>30</strong></span>
@@ -55,16 +55,16 @@ description: Till Grewe – Nutzfahrzeugtechniker, Vertrieb, Marketing und Spotc
 <path d="M40 170 L70 120 Q90 95 150 88 L230 40 Q250 28 300 28 L410 28 Q450 28 490 62 L540 92 Q600 102 612 135 L612 170 Q612 185 595 185 L560 185 A55 55 0 0 0 450 185 L220 185 A55 55 0 0 0 110 185 L58 185 Q40 185 40 170Z" fill="#f4efe4"/>
 <path d="M245 82 L305 44 L395 44 L455 82Z" fill="#123c38"/>
 <path d="M325 44 L325 82" stroke="#f4efe4" stroke-width="8"/>
-<circle cx="165" cy="185" r="42" fill="#14181d"/><circle cx="165" cy="185" r="18" fill="#f2c230"/>
-<circle cx="505" cy="185" r="42" fill="#14181d"/><circle cx="505" cy="185" r="18" fill="#f2c230"/>
-<rect x="70" y="128" width="52" height="14" rx="7" fill="#f2c230"/>
+<circle cx="165" cy="185" r="42" fill="#14181d"/><circle cx="165" cy="185" r="18" fill="#ffcf1f"/>
+<circle cx="505" cy="185" r="42" fill="#14181d"/><circle cx="505" cy="185" r="18" fill="#ffcf1f"/>
+<rect x="70" y="128" width="52" height="14" rx="7" fill="#ffcf1f"/>
 </svg>
 <div class="game-overlay" data-overlay>
 <p data-overlay-text>Bereit?</p>
 <button class="btn yellow" type="button" data-start>Spiel starten</button>
 </div>
 </div>
-<p class="game-note" data-note aria-live="polite">Tipp: Flecken werden größer, wenn du sie ignorierst. Wie im echten Leben.</p>
+<p class="game-note" data-note aria-live="polite">Tipp: Flecken werden größer, wenn du sie ignorierst — und jeder, der sich festsetzt, kostet einen Punkt.</p>
 </div>
 </div></section>
 
@@ -76,7 +76,7 @@ description: Till Grewe – Nutzfahrzeugtechniker, Vertrieb, Marketing und Spotc
 <a class="post reveal" href="{{ post.url }}"><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%d.%m.%Y" }}</time><strong>{{ post.title }}</strong><span>{{ post.excerpt | strip_html | truncate: 150 }}</span><em>Lesen ↗</em></a>
 {% endfor %}
 </div>
-<p><a class="btn ghost" href="/blog/">Alle Beiträge</a> <a class="btn ghost" href="/ueber-mich/">Über mich</a></p>
+<p class="btn-row"><a class="btn ghost" href="/blog/">Alle Beiträge</a><a class="btn ghost" href="/ueber-mich/">Über mich</a></p>
 </div></section>
 
 <section class="section contact" id="kontakt"><div class="wrap">

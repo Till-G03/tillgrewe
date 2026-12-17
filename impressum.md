@@ -9,7 +9,7 @@ Till-Ole Grewe<br>
 Birkstr. 5a<br>
 21702 Ahlerstedt
 
-**Kontakt:** E-Mail: tgbusiness0@gmail.com
+**Kontakt:** E-Mail: [tgbusiness0@gmail.com](mailto:tgbusiness0@gmail.com)
 
 **Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV:** Till-Ole Grewe, Anschrift wie oben.
 

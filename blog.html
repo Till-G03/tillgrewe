@@ -6,6 +6,6 @@ description: Gedanken von Till Grewe über Arbeit, Technik, Privatsphäre und ei
 ---
 <div class="posts">
 {% for post in site.posts %}
-<a href="{{ post.url }}"><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%d.%m.%Y" }}</time><strong>{{ post.title }}<span class="ex">{{ post.excerpt | strip_html | truncate: 170 }}</span></strong><span class="arrow">↗</span></a>
+<a class="post" href="{{ post.url }}"><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%d.%m.%Y" }}</time><strong>{{ post.title }}</strong><span>{{ post.excerpt | strip_html | truncate: 170 }}</span><em>Lesen ↗</em></a>
 {% endfor %}
 </div>
