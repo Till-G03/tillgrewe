@@ -15,12 +15,15 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
     if(!playing) return;
     const dirt=document.createElement('button');
     dirt.type='button';dirt.className='dirt';dirt.setAttribute('aria-label','Dreckfleck wegwischen');
-    const size=44+Math.random()*40;
+    const size=34+Math.random()*26;
     dirt.style.width=size+'px';dirt.style.height=size*.82+'px';
     const fr=field.getBoundingClientRect(),cr=field.querySelector('.car').getBoundingClientRect();
-    const x=cr.left-fr.left+cr.width*(0.07+Math.random()*0.82)-size/2;
-    const y=cr.top-fr.top+cr.height*(0.16+Math.random()*0.58)-size*0.41;
-    dirt.style.left=Math.max(4,x)+'px';dirt.style.top=Math.max(4,y)+'px';
+    const h=size*.82,pad=size*.72;
+    const minX=cr.left-fr.left+pad,maxX=cr.left-fr.left+cr.width-size-pad;
+    const minY=cr.top-fr.top+cr.height*.14+pad*.6,maxY=cr.top-fr.top+cr.height*.78-h-pad*.6;
+    const x=minX+Math.random()*Math.max(0,maxX-minX);
+    const y=minY+Math.random()*Math.max(0,maxY-minY);
+    dirt.style.left=x+'px';dirt.style.top=y+'px';
     dirt.addEventListener('click',()=>{
       if(!playing) return;
       score++;hud();
@@ -30,7 +33,7 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
     });
     field.appendChild(dirt);
     // ignored dirt grows, then vanishes and costs shine
-    setTimeout(()=>{if(dirt.isConnected){dirt.style.transform='scale(1.35)';}},1600);
+    setTimeout(()=>{if(dirt.isConnected){dirt.style.transform='scale(1.16)';}},1600);
     setTimeout(()=>{if(dirt.isConnected){dirt.remove();if(playing&&score>0){score--;hud();note.textContent='Ein Fleck hat sich festgesetzt: minus ein Punkt. Weiter polieren!';}}},3200);
   }
   function end(){
