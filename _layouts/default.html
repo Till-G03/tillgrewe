@@ -9,29 +9,29 @@
 <meta property="og:description" content="{{ page.description | default: site.description }}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tillgrewe.de{{ page.url }}">
-<meta name="theme-color" content="#05080d">
+<meta name="theme-color" content="#f4efe4">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/style.css?v=20261216-11">
+<link rel="stylesheet" href="/assets/style.css?v=20261217-1">
 </head>
 <body>
-<header class="nav">
-<a class="brand" href="/">Till<i>.</i>Grewe</a>
-<nav aria-label="Hauptmenü">
-<a href="/"{% if page.url == '/' %} aria-current="page"{% endif %}>Start</a>
-<a href="/#ki">KI</a><a href="/#projekte">Projekte</a>
-<a href="/blog/"{% if page.url contains '/blog/' %} aria-current="page"{% endif %}>Blog</a>
-<a href="/ueber-mich/"{% if page.url == '/ueber-mich/' %} aria-current="page"{% endif %}>Über mich</a>
-<a href="/#kontakt">Kontakt</a>
+<header class="topbar">
+<a class="brand" href="/">TILL<span>GREWE</span></a>
+<nav class="topnav" aria-label="Hauptmenü">
+<a href="/#weg">Weg</a><a href="/#projekte">Projekte</a><a href="/#spiel">Spiel</a><a href="/blog/">Blog</a><a class="cta" href="/#kontakt">Kontakt</a>
 </nav>
 </header>
 <main>{{ content }}</main>
 <footer>
-<div class="wrap foot">
-<span>© {{ site.time | date: "%Y" }} Till Grewe</span>
-<span>Keine Cookies. Kein Tracking.</span>
-<span><a href="/impressum/">Impressum und Datenschutz</a></span>
+<div class="foot">
+<strong>Till Grewe</strong>
+<span>Keine Cookies. Kein Tracking. Nur eine E-Mail.</span>
+<a href="/impressum/">Impressum &amp; Datenschutz</a>
+<a href="/ueber-mich/">Über mich</a>
 </div>
 </footer>
-<script src="/assets/site.js?v=20261216-11" defer></script>
+<nav class="bottomnav" aria-label="Mobile Navigation">
+<a href="/">Start</a><a href="/#projekte">Projekte</a><a href="/#spiel">Spiel</a><a href="/blog/">Blog</a><a href="/#kontakt">Kontakt</a>
+</nav>
+<script src="/assets/site.js?v=20261217-1" defer></script>
 </body>
 </html>

@@ -1,11 +1,9 @@
 ---
 layout: default
 ---
-<div class="wrap narrow">
-<header class="page-hero">
-<p class="kicker">Till Grewe</p>
+<section class="pagehead"><div class="wrap">
+<p class="eyebrow">tillgrewe.de</p>
 <h1>{{ page.title }}</h1>
 {% if page.date %}<p class="meta">{{ page.date | date: "%d.%m.%Y" }}</p>{% endif %}
-</header>
-<div class="prose">{{ content }}</div>
-</div>
+</div></section>
+<section class="pagebody"><div class="wrap prose">{{ content }}</div></section>
